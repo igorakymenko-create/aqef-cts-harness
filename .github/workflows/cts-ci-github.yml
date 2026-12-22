@@ -1,4 +1,4 @@
-# CTS 1.0-CR1.2, CT-REL-024, CT-REL-025 and CT-REL-037, for `ci_cd:github_actions`
+# CTS 1.0-CR2, CT-REL-024, CT-REL-025 and CT-REL-037, for `ci_cd:github_actions`
 # (Harness Contract §16, run_pipeline). Started by hand only: Actions → this workflow →
 # Run workflow. See README, "CI/CD on GitHub Actions".
 #
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: aqef-cts-harness, persist-credentials: false }
       - uses: actions/checkout@v4
-        with: { repository: igorakymenko-create/aqef-reference-engine, ref: slice-16,
+        with: { repository: igorakymenko-create/aqef-reference-engine, ref: slice-18.7,
                 path: aqef-reference-engine, persist-credentials: false }
       - uses: actions/checkout@v4
         with: { repository: igorakymenko-create/AQEF, ref: "${{ inputs.aqef-ref }}",
@@ -55,7 +55,7 @@ jobs:
       # The integration under test. Its name is what the report job looks up.
       - name: AQEF Quality Gates
         id: aqef
-        uses: igorakymenko-create/aqef-reference-engine@slice-16
+        uses: igorakymenko-create/aqef-reference-engine@slice-18.7
         with:
           engine-url: http://127.0.0.1:8000
           token: ${{ steps.prep.outputs.token }}
@@ -86,7 +86,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: aqef-cts-harness, persist-credentials: false }
       - uses: actions/checkout@v4
-        with: { repository: igorakymenko-create/aqef-reference-engine, ref: slice-16,
+        with: { repository: igorakymenko-create/aqef-reference-engine, ref: slice-18.7,
                 path: aqef-reference-engine, persist-credentials: false }
       - uses: actions/checkout@v4
         with: { repository: igorakymenko-create/AQEF, ref: "${{ inputs.aqef-ref }}",
