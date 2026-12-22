@@ -1,0 +1,29 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/projects/cts-gh130652098-a-ct-rel-024/gates/semantic-gate/override",
+  "actor": "P-APPROVER",
+  "content_type": "application/json",
+  "body": {
+   "execution_batch_id": "b63429bb-94f0-4241-a16b-8343ae1dba6f",
+   "justification": "CTS override",
+   "gate_result_id": "a396d56a-1515-4047-9510-48d6ebbe1bf6"
+  },
+  "headers": null
+ },
+ "response": {
+  "status": 201,
+  "body": {
+   "id": "a396d56a-1515-4047-9510-48d6ebbe1bf6",
+   "gate": "semantic-gate",
+   "execution_batch_id": "b63429bb-94f0-4241-a16b-8343ae1dba6f",
+   "justification": "CTS override",
+   "approval_id": "e40fa471-793b-4eb5-982d-610b1d23f26e",
+   "approved_by": "P-APPROVER",
+   "approved_at": "2026-12-22T18:03:00.444955+00:00",
+   "approval_role": "cts-approver"
+  }
+ },
+ "outcome": "accepted",
+ "note": "override semantic-gate on the pipeline's own GateResult, as P-APPROVER"
+}

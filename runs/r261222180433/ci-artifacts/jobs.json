@@ -1,0 +1,43 @@
+{
+ "jobs": [
+  {
+   "name": "pipeline (rel024-a)",
+   "conclusion": "success",
+   "html_url": "https://github.com/igorakymenko-create/aqef-cts-harness/actions/runs/51130652098/job/157900194398",
+   "steps": [
+    {
+     "name": "AQEF Quality Gates",
+     "conclusion": "success",
+     "started_at": "2026-12-22T18:02:58Z",
+     "completed_at": "2026-12-22T18:03:02Z"
+    }
+   ]
+  },
+  {
+   "name": "pipeline (rel024-b)",
+   "conclusion": "failure",
+   "html_url": "https://github.com/igorakymenko-create/aqef-cts-harness/actions/runs/51130652098/job/157900195154",
+   "steps": [
+    {
+     "name": "AQEF Quality Gates",
+     "conclusion": "failure",
+     "started_at": "2026-12-22T18:03:01Z",
+     "completed_at": "2026-12-22T18:04:03Z"
+    }
+   ]
+  },
+  {
+   "name": "pipeline (rel025)",
+   "conclusion": "failure",
+   "html_url": "https://github.com/igorakymenko-create/aqef-cts-harness/actions/runs/51130652098/job/157900195127",
+   "steps": [
+    {
+     "name": "AQEF Quality Gates",
+     "conclusion": "failure",
+     "started_at": "2026-12-22T18:02:52Z",
+     "completed_at": "2026-12-22T18:03:39Z"
+    }
+   ]
+  }
+ ]
+}

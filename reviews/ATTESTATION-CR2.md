@@ -4,9 +4,8 @@ I, Igor Akymenko, owner of the AQEF project and of this repository, attest the f
 
 ## The records
 
-`reviews/cr2-reviews.json` holds the 17 records the harness applies, one for each Inspection and
-Declaration test that applies to the engine, except CT-REL-037, which needs a pipeline on GitHub
-Actions. 15 decide PASS and 2 NOT_APPLICABLE (CT-API-003, CT-REL-036). They are against CTS
+`reviews/cr2-reviews.json` holds the 18 records the harness applies, one for each Inspection and
+Declaration test of the capabilities the engine claims. 16 decide PASS and 2 NOT_APPLICABLE (CT-API-003, CT-REL-036). They are against CTS
 1.0-CR2.
 
 `reviews/cr2-reviews-superseded.json` holds the five earlier records that these replace:
@@ -25,8 +24,8 @@ conversation, from a pack that did not mention the earlier decision.
 ## The reviewers
 
 1. **Who.** OpenAI GPT-6 (Thinking) in the ChatGPT app, 10 tests; Google Gemini (Auto) in the
-   Gemini app, 7 tests. The model names in the records are the ones the reviewers gave:
-   `gpt-6`, `gemini`, and once `gemini-2.5-flash`. In Auto mode, I cannot confirm the exact
+   Gemini app, 8 tests. The model names in the records are the ones the reviewers gave:
+   `gpt-6`, `gemini`, and once each `gemini-2.5-flash` and `gemini-2.5-pro`. In Auto mode, I cannot confirm the exact
    Gemini model. Neither can sign or hold an account, so I sign for them.
 2. **What they were given.** For each test: its text and what it refers to, CTS 1.8, extracts of
    the specification, the engine's documentation, and the harness evidence of the run named
@@ -54,6 +53,10 @@ in those records are not changed.
 | `r261221223305` | slice-18.5 (`f90e246`) | CT-ABD-007, 008, CT-API-003, CT-ASM-010, CT-DEC-009, 021, CT-EXE-009, CT-REL-023, 027, CT-SDK-001, CT-TTP-002 |
 | `r261222075709` | slice-18.6 (`a11e846`) | CT-ASM-017, CT-PLG-002, 007, CT-REL-036 |
 | `r261222084729` | slice-18.7 (`48132dc`) | CT-DEC-029, CT-PLG-005 |
+| `r261222180433`, from GitHub Actions run 51130652098 | slice-18.7 (`48132dc`) | CT-REL-037 |
+
+The records are applied in run `r261222101829`, on the published 1.0-CR2. It regenerates the
+evidence, so identifiers differ from those the reviewers cite; the runs above are kept.
 
 Slices 18.6 and 18.7 change no Gate, Result, or Execution. Where a document cited in the first
 two rows changed after its review, text was added or made more exact; I know of no change that

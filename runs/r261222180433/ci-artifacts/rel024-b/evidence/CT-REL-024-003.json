@@ -1,0 +1,70 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/projects/cts-gh130652098-b-ct-rel-024/gates/evaluations/dfde14c9-1342-4465-af96-223c68459e50",
+  "actor": "P-RELEASE",
+  "content_type": null,
+  "body": null,
+  "headers": null
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "id": "dfde14c9-1342-4465-af96-223c68459e50",
+   "snapshot_id": "dfde14c9-1342-4465-af96-223c68459e50",
+   "execution_batch_id": "2bcb0349-c2fd-4da7-baca-69e44e968927",
+   "gates": {
+    "functional-gate": {
+     "id": "59053756-ff91-43db-b22d-e0f0213b5c0d",
+     "status": "fail",
+     "blocking": true,
+     "threshold": 1.0,
+     "value": 0.0,
+     "basis": {
+      "results": 1,
+      "not_actionable": 0,
+      "scenarios": 1,
+      "executions": 1,
+      "min_basis_met": "not_declared"
+     },
+     "reasons": [
+      "threshold"
+     ]
+    },
+    "semantic-gate": {
+     "id": "30028748-2fbf-49ce-9a82-fd8577562aa8",
+     "status": "fail",
+     "blocking": true,
+     "threshold": 1.0,
+     "value": "not_computed",
+     "basis": {
+      "results": 0,
+      "not_actionable": 1,
+      "scenarios": 0,
+      "executions": 0,
+      "min_basis_met": "not_declared"
+     },
+     "reasons": [
+      "insufficient_basis"
+     ]
+    }
+   },
+   "result_ids": [
+    "01a38cea-894a-4352-924c-399dc3edda83",
+    "bf023065-82e5-49fd-9d53-c42c960ecaa4"
+   ],
+   "evaluated_at": "2026-12-22T18:03:03.506475+00:00",
+   "result_state": "sha256:cde1ef0148353673aa78ca330ac098601afeadedfd8614e44ca71febbf8f3127",
+   "admissions": {
+    "{\"confidence_source\":\"self_rating\",\"criteria\":\"The response greets the user.\",\"model\":\"cts-scripted-judge@1\",\"type\":\"judge\",\"version\":\"http-judge-v1\"}": false
+   },
+   "control_state": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "suite": "cts-suite",
+   "environment": "cts-env",
+   "scope_current": true,
+   "refresh_required": false
+  }
+ },
+ "outcome": "accepted",
+ "note": "the pipeline's own Gate evaluation, as soon as it exists"
+}

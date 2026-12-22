@@ -1,0 +1,68 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/projects/cts-gh130652098-a-ct-rel-024/gates/evaluations/ee8ebe5c-10a6-4c84-9805-bde5af99c176",
+  "actor": "P-RELEASE",
+  "content_type": null,
+  "body": null,
+  "headers": null
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "id": "ee8ebe5c-10a6-4c84-9805-bde5af99c176",
+   "snapshot_id": "ee8ebe5c-10a6-4c84-9805-bde5af99c176",
+   "execution_batch_id": "b63429bb-94f0-4241-a16b-8343ae1dba6f",
+   "gates": {
+    "functional-gate": {
+     "id": "520d5ae0-993b-4540-ba0f-b79ab2e3be63",
+     "status": "pass",
+     "blocking": true,
+     "threshold": 1.0,
+     "value": 1.0,
+     "basis": {
+      "results": 1,
+      "not_actionable": 0,
+      "scenarios": 1,
+      "executions": 1,
+      "min_basis_met": "not_declared"
+     }
+    },
+    "semantic-gate": {
+     "id": "a396d56a-1515-4047-9510-48d6ebbe1bf6",
+     "status": "fail",
+     "blocking": true,
+     "threshold": 1.0,
+     "value": 0.0,
+     "basis": {
+      "results": 1,
+      "not_actionable": 0,
+      "scenarios": 1,
+      "executions": 1,
+      "min_basis_met": "not_declared"
+     },
+     "reasons": [
+      "threshold"
+     ],
+     "override": "e40fa471-793b-4eb5-982d-610b1d23f26e"
+    }
+   },
+   "result_ids": [
+    "c115fb3e-c686-4b83-aa4b-a145c2256c5d",
+    "ba10a180-e270-4d88-bfe9-ac559b0bf41c"
+   ],
+   "evaluated_at": "2026-12-22T18:03:00.410406+00:00",
+   "result_state": "sha256:a36d006b43212cba8c9ec8770dd85d1d164b9e6a803e9dac387e5632344e530b",
+   "admissions": {
+    "{\"confidence_source\":\"self_rating\",\"criteria\":\"The response greets the user.\",\"model\":\"cts-scripted-judge@1\",\"type\":\"judge\",\"version\":\"http-judge-v1\"}": false
+   },
+   "control_state": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "suite": "cts-suite",
+   "environment": "cts-env",
+   "scope_current": true,
+   "refresh_required": false
+  }
+ },
+ "outcome": "accepted",
+ "note": "the pipeline's Gate evaluation after the pipeline finished"
+}

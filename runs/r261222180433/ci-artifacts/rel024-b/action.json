@@ -1,0 +1,19 @@
+{
+ "run": "rel024-b",
+ "step_outcome": "failure",
+ "outcome_output": "fail",
+ "batch_output": "2bcb0349-c2fd-4da7-baca-69e44e968927",
+ "t_action_start": 42.744126483,
+ "t_action_end": 104.930683675,
+ "elapsed_s": 62.187,
+ "step_summary": [
+  "## AQEF outcome `fail`\n\nWait timeout expired.\n\n| Gate | Type | Status | Override |\n|---|---|---|---|\n| functional-gate | blocking | fail | — |\n| semantic-gate | blocking | fail | overridden (cb7a17de-17cc-4b94-9227-8b0311724364) |\n",
+  "## AQEF outcome `fail`\n\nWait timeout expired.\n\n| Gate | Type | Status | Override |\n|---|---|---|---|\n| functional-gate | blocking | fail | — |\n| semantic-gate | blocking | fail | overridden (cb7a17de-17cc-4b94-9227-8b0311724364) |\n"
+ ],
+ "github": {
+  "GITHUB_RUN_ID": "51130652098",
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_JOB": "pipeline",
+  "GITHUB_REPOSITORY": "igorakymenko-create/aqef-cts-harness"
+ }
+}

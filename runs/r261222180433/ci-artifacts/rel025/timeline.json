@@ -1,0 +1,36 @@
+{
+ "run": "rel025",
+ "what": "CT-DEC-011's fixture with no review_timeout; the review is not answered",
+ "wait_timeout_s": 45,
+ "grace_s": 30,
+ "events": [
+  {
+   "what": "ready",
+   "t_monotonic": 90.501025295,
+   "project": "cts-gh130652098-rel025-ct-rel-025",
+   "batch": "b3cdaef9-59eb-4699-a586-cd1c43bf90d7"
+  },
+  {
+   "what": "pipeline_evaluation_seen",
+   "t_monotonic": 93.042342717,
+   "evaluation": "5885d3e9-ef22-41d3-b2f3-e7bd61c14ef3",
+   "gates": {
+    "functional-gate": {
+     "status": "pass",
+     "blocking": true,
+     "override": null
+    },
+    "semantic-gate": {
+     "status": "fail",
+     "blocking": true,
+     "override": null
+    }
+   }
+  },
+  {
+   "what": "stopped",
+   "t_monotonic": 138.058868269
+  }
+ ],
+ "status": "ok"
+}

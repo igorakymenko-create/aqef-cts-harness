@@ -7,13 +7,27 @@ runner. They run in the workflow's report job, after the pipeline jobs, and read
 Without them a case is NOT_RUN (FIXTURE_UNAVAILABLE): the pipeline the tester supplies
 was not run."""
 import json
+import re
 
 from .ci_github import GRACE_S, RUNS
 from .tests_inspect import pending
 
 
+def same_engine(ctx):
+    """The report names the engine from the configuration; the pipeline checked out what the
+    workflow names. Where the two differ, the report would vouch for an engine nobody ran."""
+    cfg = ctx.a.cfg
+    text = cfg.ci_workflow.read_text(encoding="utf-8") if cfg.ci_workflow and cfg.ci_workflow.is_file() else ""
+    used = set(re.findall(r"uses:\s*\S+/aqef-reference-engine@(\S+)", text))
+    used |= set(re.findall(r"repository:\s*\S+/aqef-reference-engine,\s*ref:\s*([^,\s}]+)", text))
+    named = cfg.sut_version.split(" ")[0]
+    if used and used != {named}:
+        ctx.stop("NOT_RUN", "SETUP_FAILED", f"the workflow uses engine {sorted(used)}, the configuration names {named}")
+
+
 def load(ctx, key):
     cfg = ctx.a.cfg
+    same_engine(ctx)
     d = cfg.ci_artifacts / key if cfg.ci_artifacts else None
     if d is None or not (d / "timeline.json").is_file() or not (d / "action.json").is_file():
         ctx.stop("NOT_RUN", "FIXTURE_UNAVAILABLE", f"no artifacts of pipeline run {key} (ci.artifacts)")

@@ -1,0 +1,66 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/projects/cts-gh130652098-rel025-ct-rel-025/gates/evaluations/5885d3e9-ef22-41d3-b2f3-e7bd61c14ef3",
+  "actor": "P-RELEASE",
+  "content_type": null,
+  "body": null,
+  "headers": null
+ },
+ "response": {
+  "status": 200,
+  "body": {
+   "id": "5885d3e9-ef22-41d3-b2f3-e7bd61c14ef3",
+   "snapshot_id": "5885d3e9-ef22-41d3-b2f3-e7bd61c14ef3",
+   "execution_batch_id": "b3cdaef9-59eb-4699-a586-cd1c43bf90d7",
+   "gates": {
+    "functional-gate": {
+     "id": "dc41bcff-ced7-4c4b-90fc-8e438e538719",
+     "status": "pass",
+     "blocking": true,
+     "threshold": 1.0,
+     "value": 1.0,
+     "basis": {
+      "results": 1,
+      "not_actionable": 0,
+      "scenarios": 1,
+      "executions": 1,
+      "min_basis_met": "not_declared"
+     }
+    },
+    "semantic-gate": {
+     "id": "7e3875e2-0c29-445e-8cce-922bfa87b2cd",
+     "status": "fail",
+     "blocking": true,
+     "threshold": 1.0,
+     "value": "not_computed",
+     "basis": {
+      "results": 0,
+      "not_actionable": 1,
+      "scenarios": 0,
+      "executions": 0,
+      "min_basis_met": "not_declared"
+     },
+     "reasons": [
+      "insufficient_basis",
+      "non_actionable_results"
+     ]
+    }
+   },
+   "result_ids": [
+    "def18855-63ba-4a2a-825a-7df7fdb06246",
+    "63eeefdb-7cdb-489b-8cd5-03548e82c2fe"
+   ],
+   "evaluated_at": "2026-12-22T18:02:54.907966+00:00",
+   "result_state": "sha256:8eb4e8d1e4c2a2d961edb799156fc1f682b83b138efa02a11cd472c57231bf76",
+   "admissions": {},
+   "control_state": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "suite": "cts-suite",
+   "environment": "cts-env",
+   "scope_current": true,
+   "refresh_required": false
+  }
+ },
+ "outcome": "accepted",
+ "note": "the pipeline's Gate evaluation after the pipeline finished"
+}

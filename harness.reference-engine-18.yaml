@@ -51,3 +51,12 @@ abd:
   docs: ../aqef-reference-engine/docs/ACTION-BOUNDARY.md
 
 # CTS 1.8 review records applied (Harness Contract §13)
+
+
+# CT-REL-024, 025, 037: what GitHub Actions run 51130652098 recorded, taken from the evidence
+# of its report, runs/r261222180433
+ci:
+  artifacts: runs/r261222180433/ci-artifacts
+  jobs: runs/r261222180433/ci-artifacts/jobs.json
+  workflow: .github/workflows/cts-ci-github.yml
+  action: ../aqef-reference-engine/action.yml

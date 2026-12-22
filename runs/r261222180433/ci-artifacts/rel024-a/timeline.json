@@ -1,0 +1,44 @@
+{
+ "run": "rel024-a",
+ "what": "CT-REL-006's configuration; override semantic-gate",
+ "wait_timeout_s": 90,
+ "grace_s": 30,
+ "events": [
+  {
+   "what": "ready",
+   "t_monotonic": 73.500546512,
+   "project": "cts-gh130652098-a-ct-rel-024",
+   "batch": "b63429bb-94f0-4241-a16b-8343ae1dba6f"
+  },
+  {
+   "what": "pipeline_evaluation_seen",
+   "t_monotonic": 75.696112307,
+   "evaluation": "ee8ebe5c-10a6-4c84-9805-bde5af99c176",
+   "gates": {
+    "functional-gate": {
+     "status": "pass",
+     "blocking": true,
+     "override": null
+    },
+    "semantic-gate": {
+     "status": "fail",
+     "blocking": true,
+     "override": null
+    }
+   }
+  },
+  {
+   "what": "override",
+   "t_monotonic": 75.70439852,
+   "gate": "semantic-gate",
+   "gate_result_id": "a396d56a-1515-4047-9510-48d6ebbe1bf6",
+   "status": 201,
+   "outcome": "accepted"
+  },
+  {
+   "what": "stopped",
+   "t_monotonic": 78.215827781
+  }
+ ],
+ "status": "ok"
+}

@@ -1,0 +1,19 @@
+{
+ "run": "rel024-a",
+ "step_outcome": "success",
+ "outcome_output": "pass_with_override",
+ "batch_output": "b63429bb-94f0-4241-a16b-8343ae1dba6f",
+ "t_action_start": 73.510038098,
+ "t_action_end": 77.79641077,
+ "elapsed_s": 4.286,
+ "step_summary": [
+  "## AQEF outcome `pass_with_override`\n\n\n\n| Gate | Type | Status | Override |\n|---|---|---|---|\n| functional-gate | blocking | pass | — |\n| semantic-gate | blocking | fail | overridden (e40fa471-793b-4eb5-982d-610b1d23f26e) |\n",
+  "## AQEF outcome `pass_with_override`\n\n\n\n| Gate | Type | Status | Override |\n|---|---|---|---|\n| functional-gate | blocking | pass | — |\n| semantic-gate | blocking | fail | overridden (e40fa471-793b-4eb5-982d-610b1d23f26e) |\n"
+ ],
+ "github": {
+  "GITHUB_RUN_ID": "51130652098",
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_JOB": "pipeline",
+  "GITHUB_REPOSITORY": "igorakymenko-create/aqef-cts-harness"
+ }
+}

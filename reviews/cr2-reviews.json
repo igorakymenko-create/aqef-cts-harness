@@ -561,6 +561,50 @@
   "notes": "No KPIs are offered. Report Metrics and their individual Result traceability are present, but they do not constitute a KPI-to-Metric relationship."
  },
  {
+  "review_id": "rel-037-cr2-1",
+  "test_id": "CT-REL-037",
+  "case_id": "CT-REL-037",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://google/gemini-2.5-pro",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The Gates are defined and evaluated in the implementation; the platform's native primitive only carries their outcome.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://CI-GITHUB.md#AQEF GitHub Actions",
+     "src://client/aqef_client/ci/github.py",
+     "evidence://CT-REL-037-003.json",
+     "evidence://CT-REL-037-005.json",
+     "evidence://CT-REL-037-015.json",
+     "evidence://CT-REL-037-016.json"
+    ],
+    "note": "CI-GITHUB.md states AQEF defines and evaluates all Gates on the engine side, github.py only translates recorded Gate outcomes into step status/summary, and runs rel024-a and rel024-b map engine evaluations to GitHub job conclusions success and failure."
+   },
+   {
+    "item_id": "2",
+    "statement": "Changing the platform's primitive does not change any Gate definition, and the reverse.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://CI-GITHUB.md#AQEF GitHub Actions",
+     "evidence://CT-REL-037-001.json",
+     "evidence://CT-REL-037-008.json",
+     "evidence://CT-REL-037-017.json"
+    ],
+    "note": "Gate definitions (functional-gate and semantic-gate) reside in the engine project payloads rather than the GitHub Actions workflow, and the Action only consumes REST gate evaluations; no multi-platform primitive swap was executed in the pack."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T11:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
   "review_id": "sdk-001-cr2-1",
   "test_id": "CT-SDK-001",
   "case_id": "CT-SDK-001",

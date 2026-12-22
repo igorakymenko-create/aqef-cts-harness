@@ -5,7 +5,7 @@ Specification (CTS) against an AQEF engine through its REST API. It writes a run
 report and evidence in the form the CTS Harness Contract defines, and verifies the
 report with the AQEF repository's own `validate.py` before the run ends.
 
-Version 0.13.0, for AQEF 1.0-CR2, CTS 1.0-CR2, Harness Contract 0.8. It drives
+Version 0.13.1, for AQEF 1.0-CR2, CTS 1.0-CR2, Harness Contract 0.8. It drives
 every test of the CTS:
 - the automated ones, through the engine's API and the scripted subject and Judges;
 - the Inspection and Declaration ones, by collecting the evidence a reviewer needs and
@@ -13,9 +13,8 @@ every test of the CTS:
 
 It was used to check [aqef-reference-engine](https://github.com/igorakymenko-create/aqef-reference-engine)
 slice by slice. The current run, CTS 1.0-CR2 against `slice-18.7`, is in
-[`runs/r261222093314/`](runs/r261222093314/): 231 passed, none failed, 9 not applicable, and
-3 not run there because they need a pipeline on GitHub Actions (see "1.0-CR2" below). Its
-evidence is `evidence.zip` there, to be unpacked beside `report.json` before verifying it.
+[`runs/r261222101829/`](runs/r261222101829/): 234 cases passed, none failed, none left unrun,
+and 9 not applicable. Its evidence is `evidence.zip` there, to be unpacked beside `report.json` before verifying it.
 Earlier runs are kept.
 
 The harness knows an engine only through Appendix C and the settings in
@@ -448,14 +447,22 @@ itself, which had the defect it looks for. Those runs are not published.
 | `r261221223305` | slice-18.5 (`f90e246`) | Evidence for the first reviews, before 1.0-CR2 was published |
 | `r261222075709` | slice-18.6 (`a11e846`) | Evidence for four of the later reviews |
 | `r261222084729` | slice-18.7 (`48132dc`) | Evidence for the last two reviews |
-| `r261222093314` | slice-18.7 (`48132dc`) | **The final run, on the published 1.0-CR2, with the reviews applied: 231 PASS, 0 FAIL, 9 NOT_APPLICABLE, 3 NOT_RUN** |
+| `r261222093314` | slice-18.7 (`48132dc`) | On the published 1.0-CR2, with the reviews applied: 231 PASS, 0 FAIL, 9 NOT_APPLICABLE, 3 NOT_RUN (the tests that need GitHub Actions) |
+| `r261222180433` | slice-18.7 (`48132dc`) | The report of GitHub Actions run 51130652098: CT-REL-024 and 025 PASS, CT-REL-037 pending review |
+| `r261222101829` | slice-18.7 (`48132dc`) | **The complete run (harness 0.13.1): 234 PASS, 0 FAIL, 0 NOT_RUN, 9 NOT_APPLICABLE** |
 
 **The reviews.** `reviews/cr2-reviews.json` and `reviews/ATTESTATION-CR2.md`. Five earlier
 records, four of them FAIL, are in `reviews/cr2-reviews-superseded.json`; the attestation says
 what followed each. One of those tests, CT-ASM-017, was itself revised.
 
-**GitHub Actions.** CT-REL-024, 025, and 037 are run by the workflow described above, now
-against `slice-18.7`.
+**GitHub Actions.** The workflow described above now runs `slice-18.7`.
+- **What the complete run holds.** For CT-REL-024, 025, and 037 it reads what GitHub Actions run
+  51130652098 recorded. Those records are in `runs/r261222180433/ci-artifacts/`, taken from the
+  evidence of that report. The pipeline was not run a second time.
+- **A run that was discarded.** GitHub Actions run 51129049819 tested `slice-16`, because the
+  workflow file had not been updated, while its report named `slice-18.7`. It is not used.
+- **0.13.1** makes that impossible: where the workflow uses another engine version than the
+  configuration names, the three cases are `NOT_RUN`.
 
 ## Layout
 

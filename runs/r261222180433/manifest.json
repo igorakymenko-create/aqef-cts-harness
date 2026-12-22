@@ -1,0 +1,418 @@
+{
+ "schema_version": "0.8",
+ "run_id": "r261222180433",
+ "created_at": "2026-12-22T18:04:33Z",
+ "canonicalization": "RFC8785",
+ "entries": [
+  {
+   "evidence_id": "run-001",
+   "kind": "statement",
+   "raw_ref": "evidence://run-001.json",
+   "raw_sha256": "82e56fda6cde9ca2ae5cb049e6bba0d2bc3d71f43cb41cc2fd4139f6226bb00d",
+   "raw_size": 29459,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z"
+  },
+  {
+   "evidence_id": "CT-REL-024-001",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-001.json",
+   "raw_sha256": "b7b6fea1e31d42b686a94e471cd1f777a4e96754d2a6cea7fc15d9190d6d1653",
+   "raw_size": 3544,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-002",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-002.json",
+   "raw_sha256": "adb783add56acaef4c1f4c52dbc7bbe308a520d4dececcedd3ea57a70bba10fa",
+   "raw_size": 5057,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-003",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-003.json",
+   "raw_sha256": "d52dc5087f58f125ce4bd7835b71ead0d0e93492adb3210d0899bc054efc927c",
+   "raw_size": 2095,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-004",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-004.json",
+   "raw_sha256": "a2b3525f27696b49228b744c4a820109e8412bfd5d56ae7a978c775e99f58389",
+   "raw_size": 1025,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-005",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-005.json",
+   "raw_sha256": "d988cec06b97453fd5577c3382ccee9fd06a55b9c5d2d79db33dbb7cf714f534",
+   "raw_size": 2155,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-006",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-024-006.json",
+   "raw_sha256": "50e03b77b31e385218588c8b55a70f70645c9f63d781419fbe9c36337cb8e0ca",
+   "raw_size": 1073,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-007",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-024-007.json",
+   "raw_sha256": "f325d30c2c52968cb2a026bee7fe30ceebe242d139137749d8a9a4a6ce47d8af",
+   "raw_size": 1022,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-008",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-024-008.json",
+   "raw_sha256": "bda6413fe3320d55adf7fac6ee06e04982e35d6d467a42db2e3d2711dfb3e2b8",
+   "raw_size": 418,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-009",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-009.json",
+   "raw_sha256": "d3c2acadaa13b251db2cad8931f2359d3dd6a695e059d735d40fbad2ffe7166e",
+   "raw_size": 3579,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-010",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-010.json",
+   "raw_sha256": "7e5698445e66dd29118b876f388ef49b80065479ce3b11dce8b63dfe7b570eb4",
+   "raw_size": 5035,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-011",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-011.json",
+   "raw_sha256": "2553315b4d0c41a8fe1518aad908ea4a361f5a91de035792c5ee8dfbea4f5e16",
+   "raw_size": 2162,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-012",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-012.json",
+   "raw_sha256": "e8c4974190cec585ca0d14dbde24f0e17d89e6c79c5cec1e3d4b14234d2f8f6c",
+   "raw_size": 1025,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-013",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-024-013.json",
+   "raw_sha256": "a762b2a23b2ebf5242315d39d2d901dfbfc29db68ecc859c342157ede710abc9",
+   "raw_size": 2222,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-014",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-024-014.json",
+   "raw_sha256": "7eea474eb09250d5106de2a642c97120132b0b83d4581745b77e8a228d6b5b43",
+   "raw_size": 1109,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-015",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-024-015.json",
+   "raw_sha256": "d5dc234aecbe14e6306a38295d08fb519e50c8fc1637b65aab1514e211e50244",
+   "raw_size": 1025,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-024-016",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-024-016.json",
+   "raw_sha256": "70bfa61d56f5aaad7481ce59d6020ad585b6f85afe0486f2d80ad503754d101c",
+   "raw_size": 418,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-024"
+  },
+  {
+   "evidence_id": "CT-REL-025-001",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-025-001.json",
+   "raw_sha256": "c8987133ad758fc9e46fb2860dd3435c6dfc407713acdb3b1798255f5cb3b3b8",
+   "raw_size": 3431,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-025"
+  },
+  {
+   "evidence_id": "CT-REL-025-002",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-025-002.json",
+   "raw_sha256": "4d1388b915b4346a16bc4d4e5a007ded9622defeb7f568bd6bdfb5ee48e6ca9e",
+   "raw_size": 5028,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-025"
+  },
+  {
+   "evidence_id": "CT-REL-025-003",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-025-003.json",
+   "raw_sha256": "9c178d63f8e9dacaeadfe4ffcd02b7c681ee55666706392a892890747db6717c",
+   "raw_size": 1961,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-025"
+  },
+  {
+   "evidence_id": "CT-REL-025-004",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-025-004.json",
+   "raw_sha256": "c6abce73e4c83a4307179171e3e6405b16920d075c6bd000a21854733cbffccc",
+   "raw_size": 1963,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-025"
+  },
+  {
+   "evidence_id": "CT-REL-025-005",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-025-005.json",
+   "raw_sha256": "2c67afaec367ceb693d8df7b2fb892d8abb6ece134a11d9d226e66b82cf89f54",
+   "raw_size": 893,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-025"
+  },
+  {
+   "evidence_id": "CT-REL-025-006",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-025-006.json",
+   "raw_sha256": "93a4bfd2431142b2fb340a4a45564c3c5380904ad8ea1d3e2f2071a81230285b",
+   "raw_size": 929,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-025"
+  },
+  {
+   "evidence_id": "CT-REL-025-007",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-025-007.json",
+   "raw_sha256": "14c43ae22dd197a1d83d50e8ae419506835eec83877a14e70da434025c886a53",
+   "raw_size": 414,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-025"
+  },
+  {
+   "evidence_id": "CT-REL-037-001",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-001.json",
+   "raw_sha256": "b7b6fea1e31d42b686a94e471cd1f777a4e96754d2a6cea7fc15d9190d6d1653",
+   "raw_size": 3544,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-002",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-002.json",
+   "raw_sha256": "adb783add56acaef4c1f4c52dbc7bbe308a520d4dececcedd3ea57a70bba10fa",
+   "raw_size": 5057,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-003",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-003.json",
+   "raw_sha256": "d52dc5087f58f125ce4bd7835b71ead0d0e93492adb3210d0899bc054efc927c",
+   "raw_size": 2095,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-004",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-004.json",
+   "raw_sha256": "a2b3525f27696b49228b744c4a820109e8412bfd5d56ae7a978c775e99f58389",
+   "raw_size": 1025,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-005",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-005.json",
+   "raw_sha256": "d988cec06b97453fd5577c3382ccee9fd06a55b9c5d2d79db33dbb7cf714f534",
+   "raw_size": 2155,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-006",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-037-006.json",
+   "raw_sha256": "50e03b77b31e385218588c8b55a70f70645c9f63d781419fbe9c36337cb8e0ca",
+   "raw_size": 1073,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-007",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-037-007.json",
+   "raw_sha256": "f325d30c2c52968cb2a026bee7fe30ceebe242d139137749d8a9a4a6ce47d8af",
+   "raw_size": 1022,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-008",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-008.json",
+   "raw_sha256": "d3c2acadaa13b251db2cad8931f2359d3dd6a695e059d735d40fbad2ffe7166e",
+   "raw_size": 3579,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-009",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-009.json",
+   "raw_sha256": "7e5698445e66dd29118b876f388ef49b80065479ce3b11dce8b63dfe7b570eb4",
+   "raw_size": 5035,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-010",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-010.json",
+   "raw_sha256": "2553315b4d0c41a8fe1518aad908ea4a361f5a91de035792c5ee8dfbea4f5e16",
+   "raw_size": 2162,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-011",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-011.json",
+   "raw_sha256": "e8c4974190cec585ca0d14dbde24f0e17d89e6c79c5cec1e3d4b14234d2f8f6c",
+   "raw_size": 1025,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-012",
+   "kind": "harness_call",
+   "raw_ref": "evidence://CT-REL-037-012.json",
+   "raw_sha256": "a762b2a23b2ebf5242315d39d2d901dfbfc29db68ecc859c342157ede710abc9",
+   "raw_size": 2222,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-013",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-037-013.json",
+   "raw_sha256": "7eea474eb09250d5106de2a642c97120132b0b83d4581745b77e8a228d6b5b43",
+   "raw_size": 1109,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-014",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-037-014.json",
+   "raw_sha256": "d5dc234aecbe14e6306a38295d08fb519e50c8fc1637b65aab1514e211e50244",
+   "raw_size": 1025,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-015",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-037-015.json",
+   "raw_sha256": "bda6413fe3320d55adf7fac6ee06e04982e35d6d467a42db2e3d2711dfb3e2b8",
+   "raw_size": 418,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-016",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-037-016.json",
+   "raw_sha256": "70bfa61d56f5aaad7481ce59d6020ad585b6f85afe0486f2d80ad503754d101c",
+   "raw_size": 418,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  },
+  {
+   "evidence_id": "CT-REL-037-017",
+   "kind": "other",
+   "raw_ref": "evidence://CT-REL-037-017.json",
+   "raw_sha256": "1dd3e1d5b06eea46c68b6d4bb0970b208f9cbd54ed60f7b5f9788a8411384a45",
+   "raw_size": 8215,
+   "redaction_policy": "no-secrets-recorded",
+   "collected_at": "2026-12-22T18:04:33Z",
+   "case_id": "CT-REL-037"
+  }
+ ],
+ "manifest_sha256": "5ef07014c94a4b681000e25a1471ae3a2d038dea9d3c4ddfc6396bb433f74b56"
+}
