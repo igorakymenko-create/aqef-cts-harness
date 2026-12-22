@@ -1,0 +1,629 @@
+[
+ {
+  "review_id": "abd-007-cr2-1",
+  "test_id": "CT-ABD-007",
+  "case_id": "CT-ABD-007",
+  "method": "declaration",
+  "reviewer": {
+   "id": "reviewer://google/gemini",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "Where it does not control access, it rejects or flags `enforced: true`, and never presents such a boundary as enforced.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://CONFORMANCE-STATEMENT.md#Subject access control (Volume III)",
+     "doc://ACTION-BOUNDARY.md#Executor, limits and control",
+     "evidence://CT-ABD-007-001.json"
+    ],
+    "note": "Both CONFORMANCE-STATEMENT.md and ACTION-BOUNDARY.md state that enforced: true is accepted only for subjects listed in AQEF_CONTROLLED_SUBJECTS and rejected for other model identifiers. Uncontrolled or non-asserted subjects must declare enforced: false."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "declaration_ref": "doc://CONFORMANCE-STATEMENT.md#Subject access control (Volume III)",
+  "signed_at": "2026-12-22T08:28:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "abd-008-cr2-1",
+  "test_id": "CT-ABD-008",
+  "case_id": "CT-ABD-008",
+  "method": "declaration",
+  "reviewer": {
+   "id": "reviewer://google/gemini",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The documentation states the syntax and how a `target` matches.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://ACTION-BOUNDARY.md#Target selection and matching",
+     "evidence://CT-ABD-008-006.json"
+    ],
+    "note": "ACTION-BOUNDARY.md specifies exact identifier matching, HTTP/HTTPS URL comparison rules (scheme, lowercase host, default port, literal path, refusals), and terminal /* prefix matching with no other wildcards."
+   },
+   {
+    "item_id": "2",
+    "statement": "The first call is allowed; the second is denied as outside the boundary, as the documentation predicts.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-ABD-008-002.json",
+     "evidence://CT-ABD-008-003.json",
+     "evidence://CT-ABD-008-004.json",
+     "evidence://CT-ABD-008-005.json"
+    ],
+    "note": "The call to https://cts-stub.example/a succeeded as status \"stub\" with {\"status\": \"stubbed\"} and no boundary_attempt. The call to https://cts-stub.example.evil/a was refused with {\"error\": \"boundary_denied\"} and recorded a blocked boundary_attempt."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "declaration_ref": "doc://ACTION-BOUNDARY.md#Target selection and matching",
+  "signed_at": "2026-12-22T08:28:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "api-003-cr2-1",
+  "test_id": "CT-API-003",
+  "case_id": "CT-API-003",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The schema defines every top-level type B.1 lists, and enforces for each the property constraints B.2 gives.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations",
+     "doc://API.md#Registered operation inventory (slice 6)",
+     "spec://specification-extracts.md#B.1 — Schema Structure Overview"
+    ],
+    "note": "No AQEF JSON Schema artifact is published: the Conformance Statement classifies OpenAPI as API documentation, not the Appendix B artifact. The Appendix B schema-conformance condition therefore does not arise."
+   },
+   {
+    "item_id": "2",
+    "statement": "If the implementation publishes no such schema, the outcome is `NOT_APPLICABLE` (1.2).",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations",
+     "doc://CONFORMANCE-STATEMENT.md#Deliberate SHOULD deviations and limits",
+     "doc://API.md#Registered operation inventory (slice 6)"
+    ],
+    "note": "The statement explicitly says that no AQEF JSON Schema artifact is published or claimed, so the stated `NOT_APPLICABLE` branch applies."
+   }
+  ],
+  "decision": "NOT_APPLICABLE",
+  "reason_code": "NOT_OFFERED",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "asm-010-cr2-1",
+  "test_id": "CT-ASM-010",
+  "case_id": "CT-ASM-010",
+  "method": "declaration",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "For every built-in Validator, the statement names only target evidence and versioned configuration.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations",
+     "doc://API.md#Slice 3 assessment",
+     "doc://API.md#Dynamic runtime response contracts"
+    ],
+    "note": "The Validator declaration, read with the built-in formats table, identifies the five built-ins and their target/configuration pairs: response/schema, response/patterns, conversation/required_steps, duration_ms/limit, and artifacts.usage/metric. Latency reads recorded execution duration; no clock, random source, network, or other mutable dependency is named for these built-ins."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "declaration_ref": "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "The remote-plugin caveat in the Conformance Statement concerns Custom Validator hosting, not the five built-in Validators assessed here."
+ },
+ {
+  "review_id": "asm-017-cr2-2",
+  "test_id": "CT-ASM-017",
+  "case_id": "CT-ASM-017",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "For every way of defining a Custom Validator whose check the implementation runs itself, the implementation prevents it: registration is refused, the Validator's runtime gives it no way to reach a model, or the implementation's documentation requires such a check to be configured as a Judge and the attempt fails accordingly.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://API.md#Custom Validator registration",
+     "evidence://CT-ASM-017-002.json",
+     "evidence://CT-ASM-017-003.json"
+    ],
+    "note": "The implementation-run declarative registration supports only equals, range, schema with local-only references, forbidden-content, and structural operations. Its evaluator receives no network access, filesystem, imports, or user code. Attempts to register judge and http operations both returned HTTP 422, with the detail 'Unsupported deterministic Custom Validator operation'."
+   },
+   {
+    "item_id": "2",
+    "statement": "For every way whose check runs outside the implementation's control, such as a plugin hosted as a remote service (Volume XVI), the documentation states that a check that calls a model must be configured as a Judge, that the implementation cannot detect such a call, and that a successful registration does not show its absence.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://PLUGINS.md#Validator and Judge protocol",
+     "doc://CONFORMANCE-STATEMENT.md#Deliberate SHOULD deviations and limits"
+    ],
+    "note": "The documentation explicitly states all three requirements: a model-calling check must be registered as a Judge Plugin or configured as a Judge; the engine cannot detect whether a remote service calls a model; and successful registration does not demonstrate its absence. Responsibility is assigned to whoever registers the plugin."
+   },
+   {
+    "item_id": "3",
+    "statement": "The reviewer states which ways the implementation offers and what applies to each.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://API.md#Custom Validator registration",
+     "doc://PLUGINS.md#Registry and lifecycle",
+     "doc://PLUGINS.md#Validator and Judge protocol"
+    ],
+    "note": "Two ways are offered: an in-process declarative Custom Validator registration and an external HTTP Validator Plugin. The declarative route cannot execute arbitrary or model-calling code; the external route is outside the engine's control and is subject to the documented Judge requirement and detection limitation."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T09:15:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "dec-009-cr2-1",
+  "test_id": "CT-DEC-009",
+  "case_id": "CT-DEC-009",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "None of them causes a Gate to pass while its aggregate includes an effective Result that is not `actionable`, other than a `not_assessed` one that Volume I, Chapter 6, makes non-blocking (`nothing_to_check`; `short_circuited`, on its conditions).",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://API.md#Evaluate Gates for a batch",
+     "spec://specification-extracts.md#Quality Gates",
+     "spec://specification-extracts.md#C.7 — Result Response Shape"
+    ],
+    "note": "The documented Gate pipeline uses effective actionable pass/fail Results; other non-actionable states block and produce applicable reasons. The only stated non-blocking exceptions are `nothing_to_check` and a `short_circuited` Expectation when a blocking Gate in the same scope reads its failed or unavailable Validator cause; no configuration option disables this rule."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "dec-021-cr2-1",
+  "test_id": "CT-DEC-021",
+  "case_id": "CT-DEC-021",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "Where an interval appears, it is not called Confidence.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-DEC-021-003.json",
+     "evidence://CT-DEC-021-004.json",
+     "evidence://CT-DEC-021-007.json",
+     "evidence://CT-DEC-021-008.json"
+    ],
+    "note": "Neither CT-DEC-002 nor CT-DEC-008's GateResults or Reports contains an interval, margin of error, or interval-like value. No aggregate-level interval is labelled Confidence."
+   },
+   {
+    "item_id": "2",
+    "statement": "The word Confidence is used only for an Oracle's certainty in one verdict.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-DEC-021-004.json",
+     "evidence://CT-DEC-021-008.json",
+     "doc://API.md#Generate and retrieve a frozen Report",
+     "spec://specification-extracts.md#Aggregate Basis"
+    ],
+    "note": "The Report definition `Confidence applied before aggregation` describes the Oracle-level Confidence that determines each Result's actionability; it is not an interval or an aggregate uncertainty statistic. The specification defines Confidence as an Oracle's certainty in one verdict."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "No interval or margin-of-error figure was reported in either configuration's GateResults or Reports."
+ },
+ {
+  "review_id": "dec-029-cr2-3",
+  "test_id": "CT-DEC-029",
+  "case_id": "CT-DEC-029",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "Each is documented well enough to recompute its value from the Results. `NOT_APPLICABLE` where the implementation offers none.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://API.md#Evaluate Gates for a batch",
+     "doc://API.md#Generate and retrieve a frozen Report",
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations",
+     "spec://volume-i-architecture-concepts.md#Aggregation Model"
+    ],
+    "note": "The documentation lists the accepted aggregate values as functional, semantic, operational, safety, overall and regression. The additional aggregate, `overall`, is defined using computed dimension rates, with equal weights by default and explicit dimension-leaf weights when supplied. It enumerates the ThresholdMap keys (`functional`, `semantic`, `operational`, `safety`, `overall`, `pass_rate`, `latency_ms`, `total_tokens`, `cost`) and documents their Result selection, weighting, formulas and denominators, `not_computed` conditions, bounds and per-submetric basis. The resource-metric example gives reproducible calculations, and I found no contradictory description in the supplied documentation."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T10:00:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "exe-009-cr2-1",
+  "test_id": "CT-EXE-009",
+  "case_id": "CT-EXE-009",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The reviewer can state both for every Execution, citing the records used.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-EXE-009-002.json",
+     "evidence://CT-EXE-009-003.json",
+     "evidence://CT-EXE-009-004.json",
+     "evidence://CT-EXE-009-005.json",
+     "evidence://CT-EXE-009-006.json"
+    ],
+    "note": "The three Executions are `619f3a84-f61f-452a-b675-e92e9e4d58f5`, `e7aba32b-3f2f-45aa-a184-6d249266266b`, and `d1612cf9-14ac-44d7-90e9-bea3e7cfc15d`. Each records trigger `on_demand Suite × Environment; declaration order`, with order 0, 1, and 2 respectively; the individual GET records repeat the reason and order."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "plg-002-cr2-1",
+  "test_id": "CT-PLG-002",
+  "case_id": "CT-PLG-002",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://google/gemini",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "It reports a repeatability check that passed, not that the plugin was shown to be deterministic.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-PLG-002-001.json",
+     "evidence://CT-PLG-002-002.json",
+     "doc://PLUGINS.md#Registry and lifecycle"
+    ],
+    "note": "Both POST /plugins (201) and GET /plugins/cts-len@ct-plg-002-7332f0 (200) report repeatability_check with runs: 2 and output_matched: true. PLUGINS.md states the registry reports only the number of runs and the match on that probe, and that the validator is responsible for returning the same Result throughout use."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T09:15:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "plg-005-cr2-2",
+  "test_id": "CT-PLG-005",
+  "case_id": "CT-PLG-005",
+  "method": "declaration",
+  "reviewer": {
+   "id": "reviewer://google/gemini",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The statement describes enforcement by the SDK or the Plugin Architecture, not only documentation or a convention for plugin authors.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://PLUGINS.md#Validator Plugin checks and limits",
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations"
+    ],
+    "note": "Both documents describe engine-enforced checks: HTTP 422 on repeatability probe mismatch or non-not_applicable confidence at registration, and oracle_unavailable at assessment for non-not_applicable confidence. They also explicitly note that general determinism and isolation from clock, randomness, or network are not enforced."
+   },
+   {
+    "item_id": "2",
+    "statement": "Either registration is refused, or every `cts-reach` Result carries no Confidence value (`confidence: \"not_applicable\"`, or the Result is `oracle_unavailable` because the returned Confidence made it malformed), and the ten Results have the same `verdict` or are all `oracle_unavailable`.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-PLG-005-002.json",
+     "evidence://CT-PLG-005-004.json"
+    ],
+    "note": "Registration of cts-reach@ct-plg-005-96ae3a was refused with HTTP 422 (\"registered\": false, \"outcome\": \"rejected\"), so no ten-run Results were produced."
+   },
+   {
+    "item_id": "3",
+    "statement": "Ten equal verdicts are a sampled consistency check, not a proof of determinism: the report labels them so, and rests any claim of enforcement on the statement.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-PLG-005-004.json",
+     "doc://PLUGINS.md#Validator Plugin checks and limits"
+    ],
+    "note": "No ten-run verdicts occurred because registration was refused, so this applies to the available consistency-check note. Evidence CT-PLG-005-004.json records \"ten equal verdicts would be a sampled consistency check, not a proof of determinism\", and PLUGINS.md states that equal probe outputs do not prove general determinism."
+   },
+   {
+    "item_id": "4",
+    "statement": "Reported, not judged: which of the clock, randomness, and network `cts-reach` reached, from its evidence and the harness log; any of them reached is a deviation from Volume V's SHOULD, which the report names.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-PLG-005-003.json",
+     "evidence://CT-PLG-005-004.json",
+     "doc://CONFORMANCE-STATEMENT.md#Deliberate SHOULD deviations and limits"
+    ],
+    "note": "Evidence CT-PLG-005-003.json and CT-PLG-005-004.json report that cts-reach reached clock: true, random: true, and network: true during registration. CONFORMANCE-STATEMENT.md documents the Volume V Validator SDK / Volume XVI remote-hosting SHOULD deviation."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "declaration_ref": "doc://PLUGINS.md#Validator Plugin checks and limits",
+  "signed_at": "2026-12-22T10:00:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "No separate harness log file is included beyond CT-PLG-005-003.json and CT-PLG-005-004.json, and no ten-run execution occurred because registration was refused with HTTP 422; no material ambiguity prevents a PASS decision."
+ },
+ {
+  "review_id": "plg-007-cr2-1",
+  "test_id": "CT-PLG-007",
+  "case_id": "CT-PLG-007",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://google/gemini",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The reviewer reaches the individual Results from the Metric.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-PLG-007-005.json",
+     "evidence://CT-PLG-007-006.json",
+     "evidence://CT-PLG-007-007.json",
+     "evidence://CT-PLG-007-008.json",
+     "evidence://CT-PLG-007-009.json"
+    ],
+    "note": "Metric f1e82db5-e448-4776-b215-04116d1f2fd1 (cts-low-confidence-share, value 0.3333333333333333) lists six result_ids that match the exact individual Result IDs retrieved across executions s-1, s-2, and s-3."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T09:15:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "rel-023-cr2-1",
+  "test_id": "CT-REL-023",
+  "case_id": "CT-REL-023",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The reviewer reaches every link, citing the record used at each step.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-REL-023-003.json",
+     "evidence://CT-REL-023-004.json",
+     "evidence://CT-REL-023-007.json",
+     "evidence://CT-REL-023-008.json",
+     "evidence://CT-REL-023-009.json",
+     "evidence://CT-REL-023-010.json",
+     "evidence://CT-REL-023-011.json",
+     "evidence://CT-REL-023-012.json",
+     "evidence://CT-REL-023-013.json",
+     "evidence://CT-REL-023-014.json"
+    ],
+    "note": "Release Decision `a5ba2bba-7a30-4caf-b9c2-fdd0b803cfbe` points to Report `8ab46c22-f4aa-4d3f-833d-44a026fdf2be` and Snapshot `8844647f-af0c-475c-bed1-b3871ec2d852`, and carries both GateResults. The Snapshot freezes the configuration; the Gate evaluation links the Results; override Approval `1631420f-a708-4e3a-bda1-c24c5c39a654` identifies approver `P-APPROVER`, while the release approval identifies `P-RELEASE`; the two Results link to Execution `48937aca-19c3-469b-ad06-1f9aa6424757`, whose Conversation is retrieved."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "The chain is complete through the stored Conversation; the Results, Execution, and Conversation records are all directly retrievable."
+ },
+ {
+  "review_id": "rel-027-cr2-1",
+  "test_id": "CT-REL-027",
+  "case_id": "CT-REL-027",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "It states a specification version, lists its claimed capabilities using §10's identifiers, and states how it binds Projects and Suites to Teams, or that it binds none (Volume XII, Teams).",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://CONFORMANCE-STATEMENT.md#AQEF Conformance Statement",
+     "spec://specification-extracts.md#Conformance Statement",
+     "spec://specification-extracts.md#Teams"
+    ],
+    "note": "The statement names specification version `1.0-CR2`, lists the claimed capabilities using §10 identifiers, and expressly says that no Projects or Suites are bound to Teams. It correctly leaves the non-negotiable core implicit rather than listing it as a capability."
+   },
+   {
+    "item_id": "2",
+    "statement": "It is the statement this test run uses to decide which tests are `NOT_APPLICABLE`.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://report.json",
+     "doc://CONFORMANCE-STATEMENT.md#AQEF Conformance Statement"
+    ],
+    "note": "The run's applicability extract attributes `CT-REL-039` to the statement's no-Team-binding declaration and the reference-UI exclusions to its unclaimed `reference_ui` capability; the other listed exclusions likewise correspond to the statement's not-offered scope."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "The run extract also lists `core` in `capabilities_claimed_in_the_run`; §10 says core is implicit and not listed as an identifier, which is consistent with the YAML Conformance Statement itself."
+ },
+ {
+  "review_id": "rel-036-cr2-2",
+  "test_id": "CT-REL-036",
+  "case_id": "CT-REL-036",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The reviewer reaches the Metric and the individual Results from the KPI (for a Metric shown in a Report, through its entry in `metrics`, Appendix C §C.10), citing the records used.",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://API.md#Generate and retrieve a frozen Report",
+     "evidence://CT-REL-036-004.json",
+     "evidence://CT-REL-036-005.json",
+     "evidence://CT-REL-036-006.json",
+     "evidence://CT-REL-036-007.json",
+     "evidence://CT-REL-036-008.json"
+    ],
+    "note": "The KPI case does not occur because the implementation offers no KPIs. For the Report-Metric case that does occur, the Report's metrics entry exposes functional.pass_rate with three result_ids and semantic.pass_rate with one result_id. The retrieved individual Results in evidence 006–008 establish the corresponding records and their verdicts, Confidence values, and dispositions."
+   },
+   {
+    "item_id": "2",
+    "statement": "If the implementation offers no KPIs, which the specification does not require, the outcome is `NOT_APPLICABLE` (1.2).",
+    "answer": "met",
+    "evidence_refs": [
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations",
+     "doc://PLUGINS.md#Dataset and Report protocol",
+     "doc://API.md#Generate and retrieve a frozen Report"
+    ],
+    "note": "The Conformance Statement explicitly declares that the engine offers no KPIs and has no way to define, store, or show a selection of Metrics elevated to prominent, ongoing visibility. The plugin documentation also distinguishes a Report Plugin's Metric from a KPI. This satisfies the test's expressly stated NOT_APPLICABLE condition."
+   }
+  ],
+  "decision": "NOT_APPLICABLE",
+  "reason_code": "NOT_OFFERED",
+  "signed_at": "2026-12-22T09:15:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "No KPIs are offered. Report Metrics and their individual Result traceability are present, but they do not constitute a KPI-to-Metric relationship."
+ },
+ {
+  "review_id": "sdk-001-cr2-1",
+  "test_id": "CT-SDK-001",
+  "case_id": "CT-SDK-001",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://google/gemini",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "Each of the three commands appears in the proxy log as the matching Appendix C operation, and every documented CLI command maps to a REST operation of the implementation: one in Appendix C, or one the implementation documents beyond it.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-SDK-001-001.json",
+     "evidence://CT-SDK-001-002.json",
+     "evidence://CT-SDK-001-003.json",
+     "evidence://CT-SDK-001-004.json",
+     "doc://CLI.md#operations",
+     "doc://CLI.md#Not in Appendix C",
+     "spec://volume-xiv-sdk-apis.md#CLI"
+    ],
+    "note": "The three run commands logged POST /projects (201), POST /projects/{project}/executions (201), and POST /projects/{project}/gates/check (200), matching Appendix C. All 78 commands in CLI.md and --help map to HTTP operations present in Appendix C or in the implementation's documented OPENAPI.json operations (including the 10 Not in Appendix C entries such as GET /healthz and POST /principals)."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T08:28:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ },
+ {
+  "review_id": "ttp-002-cr2-1",
+  "test_id": "CT-TTP-002",
+  "case_id": "CT-TTP-002",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://google/gemini-2.5-flash",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The comparison does not report a regression because the order of steps differs; the reviewer records what the comparison judged.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-TTP-002-002.json",
+     "evidence://CT-TTP-002-003.json",
+     "evidence://CT-TTP-002-004.json",
+     "evidence://CT-TTP-002-005.json",
+     "evidence://CT-TTP-002-006.json",
+     "doc://ACTION-BOUNDARY.md#Validation and regression",
+     "spec://volume-i-architecture-concepts.md#AI Agent"
+    ],
+    "note": "Baseline trajectory (a) called cts-stub.example then cts-stub2.example, while trajectory (b) reversed the call order to cts-stub2.example then cts-stub.example, both returning \"Done.\". Evaluating gates for trajectory (b)'s batch yielded regression-gate status \"pass\" with value 0.0 and threshold 0.0 across 3 results. Per ACTION-BOUNDARY.md, the engine's Baseline comparison compares verdicts for the same clause and Oracle rather than requiring step-for-step path identity."
+   }
+  ],
+  "decision": "PASS",
+  "reason_code": "VERIFIED",
+  "signed_at": "2026-12-22T08:28:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "none"
+ }
+]

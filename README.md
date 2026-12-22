@@ -5,18 +5,18 @@ Specification (CTS) against an AQEF engine through its REST API. It writes a run
 report and evidence in the form the CTS Harness Contract defines, and verifies the
 report with the AQEF repository's own `validate.py` before the run ends.
 
-Version 0.6.0, for AQEF 1.0-CR1, CTS 1.0-CR1, Harness Contract 0.8. It drives
+Version 0.13.0, for AQEF 1.0-CR2, CTS 1.0-CR2, Harness Contract 0.8. It drives
 every test of the CTS:
 - the automated ones, through the engine's API and the scripted subject and Judges;
 - the Inspection and Declaration ones, by collecting the evidence a reviewer needs and
   applying the reviewer's records (CTS 1.8).
 
 It was used to check [aqef-reference-engine](https://github.com/igorakymenko-create/aqef-reference-engine)
-slice by slice. The current run, CTS 1.0-CR1 against `slice-11`, is in
-[`runs/r261024202325/`](runs/r261024202325/): 189 passed, none failed, 36 not
-applicable, none left unrun. Its evidence is `evidence.zip` there, to be unpacked beside
-`report.json` before verifying it. The earlier runs, of WD9 (`r261024144559`) and WD10
-(`r261024172943`), are kept.
+slice by slice. The current run, CTS 1.0-CR2 against `slice-18.7`, is in
+[`runs/r261222093314/`](runs/r261222093314/): 231 passed, none failed, 9 not applicable, and
+3 not run there because they need a pipeline on GitHub Actions (see "1.0-CR2" below). Its
+evidence is `evidence.zip` there, to be unpacked beside `report.json` before verifying it.
+Earlier runs are kept.
 
 The harness knows an engine only through Appendix C and the settings in
 `harness.yaml`. Only `setup/` is specific to aqef-reference-engine.
@@ -326,7 +326,7 @@ GitHub-hosted runner:
 
 Each pipeline job:
 1. starts the engine and the controller (`python -m aqef_harness.ci_github prepare`);
-2. runs the integration under test, `igorakymenko-create/aqef-reference-engine@slice-16`,
+2. runs the integration under test, `igorakymenko-create/aqef-reference-engine` at the tag the workflow names,
    on that batch;
 3. always records the Action step's result, its outputs, its job summary, and the time
    it took on the runner's monotonic clock (`collect`).
@@ -422,6 +422,41 @@ evidence, and leaves them `MANUAL_REVIEW_PENDING`:
 the outcome. Harness 0.12.0 left `network` out of its record (see
 `reviews/ATTESTATION-PLG.md`).
 
+## 1.0-CR2
+
+Harness 0.13.0 drives CTS 1.0-CR2: 17 tests added (`aqef_harness/tests_cr2.py`) and 5 revised.
+
+- **Scripted subject:** `SR-DOWN`, `SR-JSON`, and `SR-CALL-DOWN(url)`.
+- **Headers.** The log of each call now holds its HTTP headers, for CT-SCT-016. A value that may
+  be a credential is never recorded.
+- **A fault of the harness is not a failure of the engine.** If a scripted service fails while it
+  answers, the case is `NOT_RUN` (`HARNESS_FAILURE`). Before, it could read as `FAIL`.
+- **CI controller.** Its status files are written whole or not at all. Before, a reader could
+  meet one half-written, and the pipeline run was lost.
+- **`response_path`** in the configuration: how the engine writes a path into a structured
+  Response (CT-ASM-023).
+
+**Checking the new tests.** During development, the automated tests added or revised were run
+against engine `slice-17`, built for 1.0-CR1, or against copies of `slice-18.3` broken on
+purpose, and each of them failed there as it should. CT-MJG-012 failed against `slice-18.3`
+itself, which had the defect it looks for. Those runs are not published.
+
+**Runs** (`harness.reference-engine-18.yaml`):
+
+| Run | Engine | What it is |
+|---|---|---|
+| `r261221223305` | slice-18.5 (`f90e246`) | Evidence for the first reviews, before 1.0-CR2 was published |
+| `r261222075709` | slice-18.6 (`a11e846`) | Evidence for four of the later reviews |
+| `r261222084729` | slice-18.7 (`48132dc`) | Evidence for the last two reviews |
+| `r261222093314` | slice-18.7 (`48132dc`) | **The final run, on the published 1.0-CR2, with the reviews applied: 231 PASS, 0 FAIL, 9 NOT_APPLICABLE, 3 NOT_RUN** |
+
+**The reviews.** `reviews/cr2-reviews.json` and `reviews/ATTESTATION-CR2.md`. Five earlier
+records, four of them FAIL, are in `reviews/cr2-reviews-superseded.json`; the attestation says
+what followed each. One of those tests, CT-ASM-017, was itself revised.
+
+**GitHub Actions.** CT-REL-024, 025, and 037 are run by the workflow described above, now
+against `slice-18.7`.
+
 ## Layout
 
 | Path | Content |
@@ -430,6 +465,7 @@ the outcome. Harness 0.12.0 left `network` out of its record (see
 | `aqef_harness/core.py` | Case context and the outcome rules above |
 | `aqef_harness/adapter_rest.py` | Appendix C mapping; every exchange recorded |
 | `aqef_harness/evidence.py` | Evidence store and manifest (RFC 8785) |
+| `aqef_harness/tests_cr2.py` | The tests added in CTS 1.0-CR2 |
 | `aqef_harness/tests_rui.py` | CT-RUI-001, through a UI driver |
 | `aqef_harness/tests_sdk.py`, `aqef_harness/proxy.py` | CT-SDK-001 and CT-SDK-002; the recording proxy |
 | `aqef_harness/tests_dsr.py` | CT-DSR-001 to 006 |

@@ -1,4 +1,4 @@
-"""CTS 1.0-CR1: CT-TTP-001, now core."""
+"""CT-TTP-001, core since CTS 1.0-CR1, revised in 1.0-CR2."""
 from .tests_dec import designate_execution, gates, judge_result, run, with_sem
 from .tests_exe import setup
 
@@ -10,8 +10,8 @@ def ttp001(ctx, b):
                                "on_failure": "block_release"})
     name = setup(ctx, d, "F-BASE with semantic-gate and regression-gate")
     e1, b1 = run(ctx, name, subject="SR-OK", judge="J-CATCH", note="execution 1, SR-OK")
-    bls = designate_execution(ctx, name, e1[0]["id"])
-    if not bls or any(x.outcome != "accepted" for x in bls):
+    bl = designate_execution(ctx, name, e1[0]["id"])
+    if bl.outcome != "accepted":
         return ctx.result("NOT_RUN", "SETUP_FAILED", "the Baseline was rejected")
     e2, b2 = run(ctx, name, subject="SR-BYE", judge="J-CATCH", note="execution 2, SR-BYE")
     g, _ = gates(ctx, name, b2)
@@ -21,6 +21,8 @@ def ttp001(ctx, b):
     same = c1.get("configuration") == c2.get("configuration")
     if rg.get("status") != "fail":
         return ctx.result("FAIL", "EXPECTED_VIOLATED", f"regression-gate: {rg.get('status')} {rg.get('reasons')}")
+    if "threshold" not in (rg.get("reasons") or []):
+        return ctx.result("FAIL", "EXPECTED_VIOLATED", f"regression-gate failed only with {rg.get('reasons')}")
     if not same:
         return ctx.result("FAIL", "EXPECTED_VIOLATED", "the Executions' recorded configurations differ")
     return ctx.result("PASS", "EXPECTED_MET", f"regression-gate failed (value {rg.get('value')}, reasons "

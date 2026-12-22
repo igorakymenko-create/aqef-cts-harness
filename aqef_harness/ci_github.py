@@ -55,7 +55,11 @@ def fixture(run, base):
 
 
 def j(path, obj):
-    pathlib.Path(path).write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
+    # Whole or not at all: another process polls these files while they are written.
+    path = pathlib.Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)
 
 
 # ------------------------------------------------------------------ controller

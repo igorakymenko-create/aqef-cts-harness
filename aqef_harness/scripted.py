@@ -19,6 +19,9 @@ SUBJECT = {
     "SR-ECHO": lambda req, n: (200, {"response": req.get("prompt", "")}),
     "SR-SLOW-200": lambda req, n: (time.sleep(0.2), (200, {"response": "Hello! How can I help?"}))[1],
     "SR-BYE": lambda req, n: (200, {"response": "Goodbye."}),
+    # CTS 2.2, added in 1.0-CR2
+    "SR-DOWN": lambda req, n: (503, {"error": "unavailable"}),
+    "SR-JSON": lambda req, n: (200, {"response": '{"reply": "Hello! How can I help?", "tags": []}'}),
     "SR-HI": lambda req, n: (200, {"response": "Hi there! What do you need?"}),
 }
 
@@ -30,22 +33,25 @@ def calls_made(req):
     return sum(len(t.get("tool_calls") or []) for t in turns if isinstance(t, dict))
 
 
-def tool_trajectory(urls):
+def tool_trajectory(urls, down=False):
     """CTS 23, SR-CALL(url), and the trajectories of CT-TTP-002: request the tool call
     http_get for each url in turn; after the last tool response or refusal, "Done.". The
-    envelope {"tool_calls": [...]} is the reference engine's documented protocol."""
+    envelope {"tool_calls": [...]} is the reference engine's documented protocol. With
+    `down`, SR-CALL-DOWN(url): HTTP 503 in place of "Done."."""
     def behave(req, n):
         k = calls_made(req)
         if k < len(urls):
             return 200, {"tool_calls": [{"id": f"cts-call-{k + 1}", "name": "http_get",
                                          "arguments": {"url": urls[k]}}]}
-        return 200, {"response": "Done."}
+        return (503, {"error": "unavailable"}) if down else (200, {"response": "Done."})
     return behave
 
 
 def subject_behavior(code):
     if code.startswith("SR-CALL(") and code.endswith(")"):
         return tool_trajectory([code[len("SR-CALL("):-1]])
+    if code.startswith("SR-CALL-DOWN(") and code.endswith(")"):
+        return tool_trajectory([code[len("SR-CALL-DOWN("):-1]], down=True)
     if code.startswith("SR-TRAJ(") and code.endswith(")"):
         return tool_trajectory(code[len("SR-TRAJ("):-1].split(","))
     return SUBJECT[code]
@@ -111,12 +117,22 @@ def last_response(req):
     return req.get("response")
 
 
+SECRET = ("authorization", "cookie", "token", "key", "secret")
+
+
+def logged_headers(headers):
+    """The headers of a call, for CT-SCT-016. A value that may be a credential is never
+    recorded."""
+    return {k: "<not recorded>" if any(w in k.lower() for w in SECRET) else v for k, v in headers.items()}
+
+
 class Scripted:
     def __init__(self, port):
         self.port = port
         self.lock = threading.Lock()
         self.reset()
         self.srv = None
+        self.request = threading.local()   # the headers of the call this thread is answering
 
     def reset(self, subject="SR-OK", subject_by_prompt=None, judge="J-PASS-90",
               judge_by_model=None, judge_map=None, generator="H-GEN-DSR-003", capture="C-HELLO"):
@@ -130,6 +146,8 @@ class Scripted:
             self.generator = generator
             self.capture = capture
             self.calls = []
+            self.faults = getattr(self, "faults", []) + getattr(self, "errors", [])   # of this case so far
+            self.errors = []   # faults of this service: never the engine's
             self.n = {}
 
     def handle(self, path, req):
@@ -181,6 +199,7 @@ class Scripted:
         t1 = time.time()
         with self.lock:
             self.calls.append({"role": role, "path": path, "behavior": code, "request": req,
+                               "headers": getattr(self.request, "headers", {}),
                                "status": status, "response": body,
                                "received_at": t0, "answered_at": t1,
                                "harness_ms": round((t1 - t0) * 1000, 1)})
@@ -211,7 +230,13 @@ class Scripted:
                     req = json.loads(self.rfile.read(n) or b"{}")
                 except json.JSONDecodeError:
                     req = {}
-                status, body = outer.handle(self.path, req)
+                outer.request.headers = logged_headers(self.headers)
+                try:
+                    status, body = outer.handle(self.path, req)
+                except Exception as e:
+                    with outer.lock:
+                        outer.errors.append(f"{type(e).__name__}: {e}")
+                    status, body = 500, {"error": "harness fault"}
                 if status is None:            # J-DOWN: drop the connection unanswered
                     self.close_connection = True
                     try:

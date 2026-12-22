@@ -22,7 +22,7 @@ import traceback
 from . import CONTRACT_VERSION, VERSION
 from . import config as C
 from . import fixtures as F
-from . import tests_adm, tests_asm, tests_cfg, tests_dec, tests_exe, tests_rel, tests_rel2, tests_scoped, tests_wd9, tests_inspect, tests_wd10, tests_cr1, tests_rui, tests_sdk, tests_dsr, tests_abd, tests_ci, tests_plg
+from . import tests_adm, tests_asm, tests_cfg, tests_dec, tests_exe, tests_rel, tests_rel2, tests_scoped, tests_wd9, tests_inspect, tests_wd10, tests_cr1, tests_rui, tests_sdk, tests_dsr, tests_abd, tests_ci, tests_plg, tests_cr2
 from .scripted import Scripted
 from .adapter_rest import ADAPTER_VERSION, RestAdapter
 from .core import CaseContext, CaseResult, Stop
@@ -31,7 +31,7 @@ from .evidence import EvidenceStore, now
 
 def implemented():
     tests, cases = tests_cfg.registry()
-    for mod in (tests_exe, tests_asm, tests_adm, tests_dec, tests_rel, tests_rel2, tests_scoped, tests_wd9, tests_inspect, tests_wd10, tests_cr1, tests_rui, tests_sdk, tests_dsr, tests_abd, tests_ci, tests_plg):
+    for mod in (tests_exe, tests_asm, tests_adm, tests_dec, tests_rel, tests_rel2, tests_scoped, tests_wd9, tests_inspect, tests_wd10, tests_cr1, tests_rui, tests_sdk, tests_dsr, tests_abd, tests_ci, tests_plg, tests_cr2):
         t, c = mod.registry()
         tests, cases = {**tests, **t}, {**cases, **c}
     return tests, cases
@@ -87,12 +87,16 @@ def run(cfg, wanted=None, out=None, quiet=False):
             fn = impl_cases.get(cid) or impl_tests[tid]
             ctx = CaseContext(cid, run_id, adapter, store, scripted)
             try:
+                scripted.faults, scripted.errors = [], []
                 res = fn(ctx, base)
             except Stop as s:
                 res = s.result
             except Exception as e:  # a harness fault never becomes a FAIL
                 res = ctx.result("NOT_RUN", "HARNESS_FAILURE", f"{type(e).__name__}: {e}")
                 store.add(cid, "other", {"traceback": traceback.format_exc()})
+            if scripted.faults or scripted.errors:   # nor does a fault of the scripted services
+                res = ctx.result("NOT_RUN", "HARNESS_FAILURE",
+                                 "the scripted service failed: " + "; ".join((scripted.faults + scripted.errors)[:3]))
             try:
                 res.cleanup_status = ctx.cleanup()
             except Exception:

@@ -26,6 +26,7 @@ class Config:
     engine_slices_done: int = 6          # parts of a test beyond this stage are NOT_RUN
     conversation_form: str = "messages"  # fixed Evidence form the engine stores: messages or turns
     team_binding: str = "unknown"
+    response_path: str = "response.{field}"   # a path into a structured Response (Volume V, Schema Validator; CT-ASM-023)
     ui_url: str | None = None            # a Reference UI under test (CTS Section 26), if any
     ui_driver: pathlib.Path | None = None   # the module that drives that UI (setup/)
     effective_contract_path: str = "configuration.contract"   # where an Execution record holds its frozen effective Contract
@@ -90,5 +91,6 @@ def load(path):
         ci_workflow=rel((d.get("ci") or {}).get("workflow")),
         ci_action=rel((d.get("ci") or {}).get("action")),
         sdk_drivers={k: rel(v) for k, v in (d.get("sdk") or {}).items()},
+        response_path=d.get("response_path", "response.{field}"),
         effective_contract_path=d.get("effective_contract_path", "configuration.contract"),
     )

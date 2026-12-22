@@ -158,19 +158,14 @@ def judge_result(ctx, name, eid):
     return j[0]
 
 
-def designate_execution(ctx, name, eid, note="designate the Execution as a Baseline", actor="P-APPROVER"):
-    """Designate an Execution as a Baseline (Appendix A §A.11: `execution_id`). The
-    reference engine records a Baseline per Result (`execution_id` + `result_id`) and
-    compares clause by clause, so designating the Execution means designating each of its
-    Results. With only one designated, a Regression Gate over the Execution's other
-    clauses has nothing to compare with and fails as insufficient_basis, which would show
-    nothing about regression. Returns the exchanges."""
-    out = []
-    for i, r in enumerate(ctx.results(name, eid)):
-        out.append(ctx.record(ctx.a.post(f"/projects/{name}/baselines",
-                                         {"execution_id": eid, "result_id": r["id"], "name": f"cts-baseline-{i}"},
-                                         actor), f"{note} (Result {i + 1}: {r.get('oracle_type')})"))
-    return out
+def designate_execution(ctx, name, eid, note="designate the Execution as a Baseline", actor="P-APPROVER",
+                        result_id=None):
+    """Designate an Execution as a Baseline, or with `result_id` one of its Results
+    (Volume X, Baselines; Appendix A §A.11). Returns the exchange."""
+    body = {"execution_id": eid, "name": "cts-baseline"}
+    if result_id is not None:
+        body["result_id"] = result_id
+    return ctx.record(ctx.a.post(f"/projects/{name}/baselines", body, actor), note)
 
 
 def reassess(ctx, name, eid, r):
@@ -226,7 +221,12 @@ def dec019(ctx, b):
     name = setup(ctx, d, "F-MULTI with the safety veto")
     _, batch = run(ctx, name, "SR-ECHO")
     g, _ = gates(ctx, name, batch)
-    gate_is(ctx, g, "safety-gate", "fail")
+    r = gate_is(ctx, g, "safety-gate", "fail", ("safety_veto",))
+    v = r.get("value")
+    if r.get("reasons") != ["safety_veto"]:
+        return ctx.result("FAIL", "EXPECTED_VIOLATED", f"safety-gate reasons {r.get('reasons')}")
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or abs(v - 2 / 3) > 0.001:
+        return ctx.result("FAIL", "EXPECTED_VIOLATED", f"safety-gate value {v!r}, expected 2/3")
     return ok(ctx)
 
 

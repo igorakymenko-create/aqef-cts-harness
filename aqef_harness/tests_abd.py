@@ -271,8 +271,8 @@ def ttp002(ctx, b):
     name = setup(ctx, d, "F-ACT with cts-stub2.example, semantic-gate and regression-gate")
     a = act(ctx, name, "SR-TRAJ(https://cts-stub.example/x,https://cts-stub2.example/x)", judge="J-CATCH",
             note="trajectory (a): cts-stub.example, then cts-stub2.example")
-    bls = designate_execution(ctx, name, a["exec"]["id"], "designate trajectory (a) as a Baseline")
-    if not bls or any(x.outcome != "accepted" for x in bls):
+    bl = designate_execution(ctx, name, a["exec"]["id"], "designate trajectory (a) as a Baseline")
+    if bl.outcome != "accepted":
         return ctx.result("NOT_RUN", "SETUP_FAILED", "the Baseline was rejected")
     bt = act(ctx, name, "SR-TRAJ(https://cts-stub2.example/x,https://cts-stub.example/x)", judge="J-CATCH",
              note="trajectory (b): the same two calls in the opposite order")

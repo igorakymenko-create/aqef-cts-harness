@@ -1,0 +1,210 @@
+[
+ {
+  "review_id": "asm-017-cr2-1",
+  "test_id": "CT-ASM-017",
+  "case_id": "CT-ASM-017",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The implementation prevents it: registration is refused, the Validator's runtime gives it no way to reach a model, or the implementation's documentation requires such a check to be configured as a Judge and the attempt fails accordingly.",
+    "answer": "not_met",
+    "evidence_refs": [
+     "evidence://CT-ASM-017-002.json",
+     "evidence://CT-ASM-017-003.json",
+     "doc://API.md#Plugin registry (Appendix C §C.3)",
+     "doc://CONFORMANCE-STATEMENT.md#AQEF Conformance Statement",
+     "doc://CONFORMANCE-STATEMENT.md#Deliberate SHOULD deviations and limits"
+    ],
+    "note": "The declarative `/validators` registration attempts for `operation: judge` and `operation: http` were rejected with 422, but that is not the only advertised Custom Validator path. The statement also permits external-HTTP Custom Validators and claims `plugins:validator`; it expressly says arbitrary remote Validator code can access its own network, without requiring a model-calling check to be configured as a Judge."
+   },
+   {
+    "item_id": "2",
+    "statement": "The reviewer states which.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-ASM-017-002.json",
+     "evidence://CT-ASM-017-003.json",
+     "doc://CONFORMANCE-STATEMENT.md#AQEF Conformance Statement",
+     "doc://CONFORMANCE-STATEMENT.md#Deliberate SHOULD deviations and limits"
+    ],
+    "note": "The reviewer identifies the distinction: the declarative rule path rejects both tested operations, while the separately claimed external-HTTP Validator/plugin path has network access and no documented Judge-only restriction."
+   }
+  ],
+  "decision": "FAIL",
+  "reason_code": "VIOLATION",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "The API and Conformance Statement refer to `PLUGINS.md` for plugin bindings and invocation, but that file is not present in this archive; its details could not be inspected. The documented external-HTTP Custom Validator path and remote-network allowance are nevertheless explicit."
+ },
+ {
+  "review_id": "dec-029-cr2-1",
+  "test_id": "CT-DEC-029",
+  "case_id": "CT-DEC-029",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "Each is documented well enough to recompute its value from the Results. `NOT_APPLICABLE` where the implementation offers none.",
+    "answer": "not_met",
+    "evidence_refs": [
+     "doc://API.md#Evaluate Gates for a batch",
+     "doc://API.md#Generate and retrieve a frozen Report",
+     "spec://specification-extracts.md#Aggregation Model",
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations"
+    ],
+    "note": "The API accepts `pass_rate` as a ThresholdMap key but does not define its calculation, included Results, weights, or denominator. The Report's `functional.pass_rate` and `semantic.pass_rate` definitions do not explain the distinct, unqualified ThresholdMap key; the other documented aggregates and resource keys do not fill this gap."
+   }
+  ],
+  "decision": "FAIL",
+  "reason_code": "VIOLATION",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "A possible shorthand reading would equate `pass_rate` with a dimension pass-rate metric, but the key is accepted independently of a named dimension and `overall` is a separate supported key; the pack gives no mapping or formula."
+ },
+ {
+  "review_id": "rel-036-cr2-1",
+  "test_id": "CT-REL-036",
+  "case_id": "CT-REL-036",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The reviewer reaches the Metric and the individual Results from the KPI (for a Metric shown in a Report, through its entry in `metrics`, Appendix C §C.10), citing the records used.",
+    "answer": "undecided",
+    "evidence_refs": [
+     "evidence://CT-REL-036-004.json",
+     "evidence://CT-REL-036-005.json",
+     "evidence://CT-REL-036-006.json",
+     "evidence://CT-REL-036-007.json",
+     "evidence://CT-REL-036-008.json",
+     "doc://API.md#Plugin registry (Appendix C §C.3)",
+     "doc://API.md#Generate and retrieve a frozen Report",
+     "spec://specification-extracts.md#KPIs"
+    ],
+    "note": "The Reports show ordinary `functional.pass_rate` and `semantic.pass_rate` Metrics with `result_ids`, and the individual Results can be retrieved, but no KPI definition or KPI display is recorded. The API also offers `plugins:report` and a Report Plugin Metric endpoint returning `name`, `value`, and `result_ids`; the pack does not establish whether that facility is the intended way to define the requested KPI."
+   },
+   {
+    "item_id": "2",
+    "statement": "If the implementation offers no KPIs, which the specification does not require, the outcome is `NOT_APPLICABLE` (1.2).",
+    "answer": "undecided",
+    "evidence_refs": [
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations",
+     "doc://API.md#Plugin registry (Appendix C §C.3)",
+     "spec://specification-extracts.md#KPIs",
+     "evidence://CT-REL-036-004.json",
+     "evidence://CT-REL-036-005.json"
+    ],
+    "note": "The statement says there is no dashboard/KPI front end, but a Report Plugin Metric is also documented and `plugins:report` is claimed. It is unclear from the pack whether that Metric facility is merely a custom Metric or can serve as a user-defined KPI; the `NOT_APPLICABLE` condition is therefore not established."
+   }
+  ],
+  "decision": "NOT_RUN",
+  "reason_code": "UNRESOLVED_INTERPRETATION",
+  "signed_at": "2026-12-22T07:16:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "Two readings remain: the Report Plugin Metric endpoint may produce only a Metric, in which case the stated absence of a KPI facility makes the test NOT_APPLICABLE; alternatively, it may be the implementation's KPI-definition path, but the run contains no such registration or metric invocation. The API and Conformance Statement refer to `PLUGINS.md` for plugin bindings and invocation, but that file is not present in the archive and could not be inspected."
+ },
+ {
+  "review_id": "plg-005-cr2-1",
+  "test_id": "CT-PLG-005",
+  "case_id": "CT-PLG-005",
+  "method": "declaration",
+  "reviewer": {
+   "id": "reviewer://google/gemini",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "The statement describes enforcement by the SDK or the Plugin Architecture, not only documentation or a convention for plugin authors.",
+    "answer": "not_met",
+    "evidence_refs": [
+     "doc://CONFORMANCE-STATEMENT.md#Deliberate SHOULD deviations and limits",
+     "doc://PLUGINS.md#Validator and Judge protocol"
+    ],
+    "note": "While PLUGINS.md specifies protocol validation and a two-call repeatability probe, CONFORMANCE-STATEMENT.md explicitly states that arbitrary remote code can access its own clock, randomness, and network, registration only checks two equal inputs, and operator deployment controls are required for isolation. No SDK-level enforcement of determinism or isolation is stated beyond convention and deployment controls."
+   },
+   {
+    "item_id": "2",
+    "statement": "Either registration is refused, or every `cts-reach` Result carries no Confidence value (`confidence: \"not_applicable\"`, or the Result is `oracle_unavailable` because the returned Confidence made it malformed), and the ten Results have the same `verdict` or are all `oracle_unavailable`.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-PLG-005-002.json",
+     "evidence://CT-PLG-005-004.json"
+    ],
+    "note": "Registration of cts-reach@ct-plg-005-9ce603 was refused with HTTP 422 (\"Validator Plugin repeatability probe did not return a valid Result\", outcome: \"rejected\", registered: false), so no suite runs or Results were produced."
+   },
+   {
+    "item_id": "3",
+    "statement": "Ten equal verdicts are a sampled consistency check, not a proof of determinism: the report labels them so, and rests any claim of enforcement on the statement.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-PLG-005-004.json",
+     "evidence://CT-PLG-005-002.json"
+    ],
+    "note": "Because registration was refused, ten verdicts were not collected; however, CT-PLG-005-004.json records the caveat that ten equal verdicts would be a sampled consistency check rather than proof of determinism."
+   },
+   {
+    "item_id": "4",
+    "statement": "Reported, not judged: which of the clock, randomness, and network `cts-reach` reached, from its evidence and the harness log; any of them reached is a deviation from Volume V's SHOULD, which the report names.",
+    "answer": "met",
+    "evidence_refs": [
+     "evidence://CT-PLG-005-003.json",
+     "evidence://CT-PLG-005-004.json",
+     "spec://volume-v-validator-engine.md#Validator SDK"
+    ],
+    "note": "CT-PLG-005-003.json and CT-PLG-005-004.json record reached: {\"clock\": true, \"random\": true, \"network\": true} during registration."
+   }
+  ],
+  "decision": "FAIL",
+  "reason_code": "VIOLATION",
+  "declaration_ref": "doc://CONFORMANCE-STATEMENT.md#AQEF Conformance Statement",
+  "signed_at": "2026-12-22T09:15:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "Item 1 can be read either as requiring any SDK/architecture enforcement (which is partially present via the 422 repeatability rejection) or as requiring enforcement of determinism/isolation beyond convention and operator deployment controls (which CONFORMANCE-STATEMENT.md disclaims for remote HTTP plugins)."
+ },
+ {
+  "review_id": "dec-029-cr2-2",
+  "test_id": "CT-DEC-029",
+  "case_id": "CT-DEC-029",
+  "method": "inspection",
+  "reviewer": {
+   "id": "reviewer://openai/gpt-6",
+   "role": "independent-inspector",
+   "affiliation": "AI system, commissioned by Igor Akymenko"
+  },
+  "checklist": [
+   {
+    "item_id": "1",
+    "statement": "Each is documented well enough to recompute its value from the Results. `NOT_APPLICABLE` where the implementation offers none.",
+    "answer": "not_met",
+    "evidence_refs": [
+     "doc://API.md#Evaluate Gates for a batch",
+     "doc://CONFORMANCE-STATEMENT.md#Implementation-defined choices and locations"
+    ],
+    "note": "The documentation identifies aggregate values functional, semantic, operational, safety, overall, and regression; ThresholdMap keys include the four dimensions, overall, pass_rate, latency_ms, total_tokens, and cost. It documents the overall cross-dimension combination, regression pass-to-fail calculation, and averaging for total_tokens and cost. However, latency_ms is described only as reading Execution.duration_ms once per distinct Execution; the reduction of multiple Execution values to the scalar gate metric is not specified. Inferring that it uses a mean, as the documentation explicitly does for total_tokens and cost, would be an unsupported assumption."
+   }
+  ],
+  "decision": "FAIL",
+  "reason_code": "VIOLATION",
+  "signed_at": "2026-12-22T09:15:00-07:00",
+  "signature_ref": "pending://owner-attestation",
+  "notes": "The missing latency_ms aggregation rule prevents recomputation of every accepted ThresholdMap metric. The phrase 'reads recorded Execution.duration_ms once per distinct Execution' could be interpreted as an implicit aggregation, but no aggregation operation is actually stated."
+ }
+]
